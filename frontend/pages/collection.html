@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Pokemon TCG - Minha Colecao{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="collection-header">
+        <h2>Minha Colecao</h2>
+        <span class="collection-stats" id="stats">0 cartas</span>
+    </div>
+
+    <div id="collection-grid" class="card-grid"></div>
+    <div id="pagination" class="pagination"></div>
+    <div id="loading" class="loading" style="display:none;">
+        <div class="spinner"></div>
+        <p>Carregando colecao...</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% load static %}
+<script type="module" src="{% static 'scripts/collection.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Pokemon TCG{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'styles/style.css' %}">
+</head>
+<body>
+
+<header class="header">
+    <h1>Pokemon TCG</h1>
+    <nav>
+        <a href="/" class="{% if request.path == '/' %}active{% endif %}">Buscar</a>
+        <a href="/collection" class="{% if request.path == '/collection' %}active{% endif %}">Colecao <span class="collection-badge" id="collection-count">0</span></a>
+    </nav>
+</header>
+
+{% block content %}{% endblock %}
+
+<div id="toast" class="toast" style="display:none;"></div>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

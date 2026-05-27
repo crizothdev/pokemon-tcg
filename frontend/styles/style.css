@@ -1,0 +1,607 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #dc0a2d;
+    --primary-dark: #a80820;
+    --secondary: #3b4cca;
+    --bg: #f5f0e8;
+    --card-bg: #f8f4ed;
+    --text: #2d2d2d;
+    --text-light: #6b6b6b;
+    --border: #ddd5c8;
+    --gold: #e6b91e;
+    --collected: #4caf50;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    background: var(--primary);
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header h1 {
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+}
+
+.header nav {
+    display: flex;
+    gap: 12px;
+}
+
+.header nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+.header nav a:hover,
+.header nav a.active {
+    background: rgba(255,255,255,0.2);
+}
+
+.header .collection-badge {
+    background: var(--gold);
+    color: var(--text);
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 4px;
+    font-weight: bold;
+}
+
+/* Main container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+/* Search panel */
+.search-panel {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    margin-bottom: 24px;
+}
+
+.search-panel h2 {
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+    color: var(--primary);
+}
+
+.search-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.search-row select,
+.search-row input {
+    padding: 10px 14px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: white;
+    min-width: 160px;
+    flex: 1;
+}
+
+.search-row input:focus,
+.search-row select:focus {
+    outline: none;
+    border-color: var(--secondary);
+}
+
+.search-row button {
+    padding: 10px 24px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.search-row button:hover {
+    background: var(--primary-dark);
+}
+
+.search-row button.clear-btn {
+    background: #999;
+}
+
+.search-row button.clear-btn:hover {
+    background: #777;
+}
+
+/* Card grid */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.card-item {
+    background: var(--card-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+}
+
+.card-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.card-item img {
+    width: 100%;
+    aspect-ratio: 245 / 342;
+    object-fit: contain;
+    background: #e8e0d0;
+    display: block;
+}
+
+.card-item .card-info {
+    padding: 10px 12px;
+}
+
+.card-item .card-name {
+    font-weight: 600;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-item .card-set {
+    font-size: 0.7rem;
+    color: var(--text-light);
+    margin-top: 2px;
+}
+
+.card-item .collected-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--collected);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+.pagination button {
+    padding: 8px 14px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.pagination button:hover:not(:disabled) {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.pagination button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.pagination button.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.pagination .page-info {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    padding: 0 8px;
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 16px;
+    max-width: 700px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.modal-close:hover {
+    background: #f0f0f0;
+}
+
+.modal-detail {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.modal-detail .detail-image {
+    flex: 0 0 245px;
+}
+
+.modal-detail .detail-image img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.modal-detail .detail-info {
+    flex: 1;
+    min-width: 250px;
+}
+
+.detail-info h2 {
+    font-size: 1.4rem;
+    margin-bottom: 4px;
+}
+
+.detail-info .detail-meta {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 12px;
+}
+
+.detail-info .detail-field {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.detail-info .detail-field strong {
+    color: var(--primary);
+}
+
+.detail-types {
+    display: flex;
+    gap: 6px;
+    margin: 8px 0;
+    flex-wrap: wrap;
+}
+
+.type-badge {
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: white;
+}
+
+.type-Grass { background: #78c850; }
+.type-Fire { background: #f08030; }
+.type-Water { background: #6890f0; }
+.type-Lightning { background: #f8d030; color: #333; }
+.type-Psychic { background: #f85888; }
+.type-Fighting { background: #c03028; }
+.type-Darkness { background: #705848; }
+.type-Metal { background: #b8b8d0; }
+.type-Fairy { background: #f0b6bc; color: #333; }
+.type-Dragon { background: #7038f8; }
+.type-Colorless { background: #a8a878; }
+
+.detail-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+}
+
+.btn-collect {
+    padding: 12px 28px;
+    background: var(--collected);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-collect:hover {
+    background: #388e3c;
+}
+
+.btn-collect.collected {
+    background: #d32f2f;
+}
+
+.btn-collect.collected:hover {
+    background: #b71c1c;
+}
+
+/* Collection page */
+.collection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.collection-stats {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-light);
+}
+
+.empty-state .icon {
+    font-size: 4rem;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.empty-state p {
+    font-size: 1.1rem;
+}
+
+.empty-state a {
+    color: var(--secondary);
+    font-weight: 600;
+}
+
+/* Loading */
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-light);
+}
+
+.spinner {
+    border: 3px solid var(--border);
+    border-top: 3px solid var(--primary);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 12px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Error */
+.error-msg {
+    background: #fff0f0;
+    border: 1px solid #ffcdd2;
+    color: #c62828;
+    padding: 16px;
+    border-radius: 8px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .search-row { flex-direction: column; }
+    .search-row select,
+    .search-row input { min-width: 100%; }
+    .modal-detail { flex-direction: column; }
+    .modal-detail .detail-image { flex: none; max-width: 245px; margin: 0 auto; }
+    .card-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}
+
+/* Toast */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    z-index: 300;
+    animation: fadeInUp 0.3s ease;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* Pokemon Browser */
+.pokemon-browser {
+    margin-top: 32px;
+    padding: 24px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.pokemon-browser-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pokemon-browser-header h2 {
+    font-size: 1.1rem;
+    color: var(--primary);
+}
+
+.pokemon-browser-header input {
+    padding: 8px 14px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    width: 220px;
+}
+
+.pokemon-browser-header input:focus {
+    outline: none;
+    border-color: var(--secondary);
+}
+
+/* Selected Pokemon badge */
+.selected-pokemon {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f0e8f8;
+    border-radius: 10px;
+    padding: 4px 12px 4px 4px;
+    border: 2px solid #c4a0e0;
+    white-space: nowrap;
+}
+
+.selected-pokemon img {
+    width: 36px;
+    height: 36px;
+    image-rendering: pixelated;
+    object-fit: contain;
+}
+
+.selected-pokemon span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    color: #5b2d8e;
+}
+
+.selected-pokemon button {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: #8b5e9e;
+    padding: 0 4px;
+    line-height: 1;
+}
+
+.selected-pokemon button:hover {
+    color: #c62828;
+}
+
+.pokemon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+    max-height: 500px;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.pokemon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 4px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+}
+
+.pokemon-item:hover {
+    background: #f0e8f8;
+    transform: scale(1.05);
+}
+
+.pokemon-item img {
+    width: 64px;
+    height: 64px;
+    image-rendering: pixelated;
+    object-fit: contain;
+}
+
+.pokemon-item .pokemon-name {
+    font-size: 0.7rem;
+    color: var(--text);
+    margin-top: 4px;
+    text-align: center;
+    text-transform: capitalize;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 90px;
+}

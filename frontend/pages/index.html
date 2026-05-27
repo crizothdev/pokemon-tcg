@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Pokemon TCG - Busca{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="search-panel">
+        <h2>Encontre suas cartas</h2>
+        <div class="search-row">
+            <input type="text" id="search-name" placeholder="Digite o nome do Pokemon...">
+            <select id="search-type">
+                <option value="">Todos os tipos</option>
+            </select>
+            <div id="selected-pokemon" class="selected-pokemon" style="display:none;">
+                <img id="selected-sprite" src="" alt="">
+                <span id="selected-name"></span>
+                <button id="btn-deselect" title="Limpar">&times;</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="results-area">
+        <div id="results-grid" class="card-grid"></div>
+        <div id="pagination" class="pagination"></div>
+        <div id="loading" class="loading" style="display:none;">
+            <div class="spinner"></div>
+            <p>Buscando cartas...</p>
+        </div>
+        <div id="error" class="error-msg" style="display:none;"></div>
+    </div>
+
+    <section class="pokemon-browser">
+        <div class="pokemon-browser-header">
+            <h2>Todos os Pokemon</h2>
+            <input type="text" id="pokemon-filter" placeholder="Filtrar pokemon...">
+        </div>
+        <div id="pokemon-grid" class="pokemon-grid">
+            <div class="loading"><div class="spinner"></div></div>
+        </div>
+        <div id="pokemon-pagination" class="pagination"></div>
+    </section>
+</div>
+
+<div id="modal-overlay" class="modal-overlay" style="display:none;">
+    <div class="modal-content" id="modal-content"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% load static %}
+<script type="module" src="{% static 'scripts/search.js' %}"></script>
+{% endblock %}
